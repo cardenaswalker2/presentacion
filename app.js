@@ -25,53 +25,31 @@ const mediaConfig = {
   s4: {
     mode: 'pc',
     pc: [
-      { src: 'assets/2_asignacion_pc_1.png', cap: 'Paso 1: Modalidad, Planta y Responsable (PC)' },
-      { src: 'assets/2_asignacion_pc_2.png', cap: 'Paso 2: Frecuencia, Días y Alerta de Cruce (PC)' },
-      { src: 'assets/2_asignacion_pc_3.png', cap: 'Paso 3: Checklist de Subtareas y Envío (PC)' }
+      { src: 'assets/2_asignacion_pc_2.png', cap: 'Asignación: Frecuencia, Días y Control de Cruces (PC)' },
+      { src: 'assets/2_asignacion_pc_1.png', cap: 'Asignación: Modalidad, Planta y Responsable (PC)' },
+      { src: 'assets/2_asignacion_pc_3.png', cap: 'Asignación: Subtareas y Envío (PC)' },
+      { src: 'assets/3_actividades_pc_1.png', cap: 'Ejecución Diaria: Agenda y Progreso del Colaborador (PC)' }
     ],
     cel: [
-      { src: 'assets/2_asignacion_cel_1.jpg', cap: 'Paso 1: Qué y Quién (Celular)', phone: true },
-      { src: 'assets/2_asignacion_cel_2.jpg', cap: 'Paso 2: Horario y Bloqueo de Cruce (Celular)', phone: true },
-      { src: 'assets/2_asignacion_cel_3.jpg', cap: 'Paso 2: Frecuencia y Días en 1 Fila (Celular)', phone: true },
-      { src: 'assets/2_asignacion_cel_4.jpg', cap: 'Paso 3: Subtareas y Envío (Celular)', phone: true }
+      { src: 'assets/2_asignacion_cel_3.jpg', cap: 'Asignación: Frecuencia y Días (Celular)', phone: true },
+      { src: 'assets/2_asignacion_cel_2.jpg', cap: 'Asignación: Control de Cruces (Celular)', phone: true },
+      { src: 'assets/3_actividades_cel_1.jpg', cap: 'Ejecución Diaria: Agenda del Colaborador (Celular)', phone: true }
     ]
   },
   s5: {
     mode: 'pc',
     pc: [
-      { src: 'assets/3_actividades_pc_1.png', cap: 'Tablero Mi Día con Progreso y Filtros (PC)' },
-      { src: 'assets/4_planes_actividad_pc.png', cap: 'Detalle de Ejecución: Subtareas + Planes (PC)' }
+      { src: 'assets/4_planes_actividad_pc.png', cap: 'Reunión / Rutina con Subtareas y Múltiples Planes (PC)' },
+      { src: 'assets/4_plan_modal_pc.png', cap: 'Creación de Nuevo Plan de Acción (PC)' },
+      { src: 'assets/4_planes_lista_pc.png', cap: 'Seguimiento y Candado de Planes Cumplidos (PC)' }
     ],
     cel: [
-      { src: 'assets/3_actividades_cel_1.jpg', cap: 'Tablero Mi Día (Celular)', phone: true },
-      { src: 'assets/4_planes_actividad_cel.jpg', cap: 'Detalle de Ejecución (Celular)', phone: true }
+      { src: 'assets/4_planes_actividad_cel.jpg', cap: 'Reunión / Rutina con Planes Integrados (Celular)', phone: true },
+      { src: 'assets/4_plan_modal_cel.jpg', cap: 'Creación de Nuevo Plan (Celular)', phone: true },
+      { src: 'assets/4_planes_lista_cel.jpg', cap: 'Seguimiento y Validación de Planes (Celular)', phone: true }
     ]
   },
   s6: {
-    mode: 'pc',
-    pc: [
-      { src: 'assets/4_plan_modal_pc.png', cap: 'Formulario de Nuevo Plan de Acción (PC)' },
-      { src: 'assets/4_planes_lista_pc.png', cap: 'Tablero Consolidado de Planes (PC)' },
-      { src: 'assets/4_planes_actividad_pc.png', cap: 'Historial de Planes Abajo dentro de la Actividad (PC)' }
-    ],
-    cel: [
-      { src: 'assets/4_plan_modal_cel.jpg', cap: 'Formulario Nuevo Plan (Celular)', phone: true },
-      { src: 'assets/4_planes_lista_cel.jpg', cap: 'Tablero de Planes con Candado Cumplido (Celular)', phone: true },
-      { src: 'assets/4_planes_actividad_cel.jpg', cap: 'Actividad con Botón + Nuevo Plan (Celular)', phone: true }
-    ]
-  },
-  s7: {
-    mode: 'pc',
-    pc: [
-      { src: 'assets/4_planes_actividad_pc.png', cap: 'Vista Unificada: Objetivo + Notas + Subtareas + Planes Abajo' },
-      { src: 'assets/4_plan_modal_pc.png', cap: 'Creación Inmediata de Plan durante la Reunión' }
-    ],
-    cel: [
-      { src: 'assets/4_planes_actividad_cel.jpg', cap: 'Vista Unificada en Celular', phone: true },
-      { src: 'assets/4_plan_modal_cel.jpg', cap: 'Registro de Plan en Celular', phone: true }
-    ]
-  },
-  s8: {
     mode: 'pc',
     pc: [
       { src: 'assets/flujo_completo_track60.png', cap: 'Diagrama de Flujo Completo TRACK60 (Clic para ampliar)' }
@@ -80,7 +58,7 @@ const mediaConfig = {
   }
 };
 
-const indices = { s1: 0, s3: 0, s4: 0, s5: 0, s6: 0, s7: 0, s8: 0 };
+const indices = { s1: 0, s3: 0, s4: 0, s5: 0, s6: 0 };
 
 if (window.innerWidth <= 768) {
   Object.keys(mediaConfig).forEach((k) => {
