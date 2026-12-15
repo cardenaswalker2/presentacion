@@ -10,7 +10,7 @@ const mediaConfig = {
       { src: 'assets/0_login_pc.jpg', cap: 'Acceso Web Corporativo (PC)' }
     ]
   },
-  s2: {
+  s3: {
     mode: 'pc',
     pc: [
       { src: 'assets/1_indicadores_pc_1.png', cap: 'Cumplimiento, Ritmo Diario y Balance (PC)' },
@@ -22,7 +22,7 @@ const mediaConfig = {
       { src: 'assets/1_indicadores_cel_3.jpg', cap: 'Resumen de Planes de Acción (Celular)', phone: true }
     ]
   },
-  s3: {
+  s4: {
     mode: 'pc',
     pc: [
       { src: 'assets/2_asignacion_pc_1.png', cap: 'Paso 1: Modalidad, Planta y Responsable (PC)' },
@@ -36,7 +36,7 @@ const mediaConfig = {
       { src: 'assets/2_asignacion_cel_4.jpg', cap: 'Paso 3: Subtareas y Envío (Celular)', phone: true }
     ]
   },
-  s4: {
+  s5: {
     mode: 'pc',
     pc: [
       { src: 'assets/3_actividades_pc_1.png', cap: 'Tablero Mi Día con Progreso y Filtros (PC)' },
@@ -47,23 +47,23 @@ const mediaConfig = {
       { src: 'assets/4_planes_actividad_cel.jpg', cap: 'Detalle de Ejecución (Celular)', phone: true }
     ]
   },
-  s5: {
-    mode: 'pc',
-    pc: [
-      { src: 'assets/4_planes_actividad_pc.png', cap: 'Historial de Planes Abajo dentro de la Actividad (PC)' },
-      { src: 'assets/4_plan_modal_pc.png', cap: 'Formulario de Nuevo Plan de Acción (PC)' },
-      { src: 'assets/4_planes_lista_pc.png', cap: 'Tablero Consolidado de Planes (PC)' }
-    ],
-    cel: [
-      { src: 'assets/4_planes_actividad_cel.jpg', cap: 'Actividad con Botón + Nuevo Plan (Celular)', phone: true },
-      { src: 'assets/4_plan_modal_cel.jpg', cap: 'Formulario Nuevo Plan (Celular)', phone: true },
-      { src: 'assets/4_planes_lista_cel.jpg', cap: 'Tablero de Planes con Candado Cumplido (Celular)', phone: true }
-    ]
-  },
   s6: {
     mode: 'pc',
     pc: [
-      { src: 'assets/4_planes_actividad_pc.png', cap: 'Estructura Unificada: Notas + Subtareas + Nuevo Plan + Historial Abajo' },
+      { src: 'assets/4_plan_modal_pc.png', cap: 'Formulario de Nuevo Plan de Acción (PC)' },
+      { src: 'assets/4_planes_lista_pc.png', cap: 'Tablero Consolidado de Planes (PC)' },
+      { src: 'assets/4_planes_actividad_pc.png', cap: 'Historial de Planes Abajo dentro de la Actividad (PC)' }
+    ],
+    cel: [
+      { src: 'assets/4_plan_modal_cel.jpg', cap: 'Formulario Nuevo Plan (Celular)', phone: true },
+      { src: 'assets/4_planes_lista_cel.jpg', cap: 'Tablero de Planes con Candado Cumplido (Celular)', phone: true },
+      { src: 'assets/4_planes_actividad_cel.jpg', cap: 'Actividad con Botón + Nuevo Plan (Celular)', phone: true }
+    ]
+  },
+  s7: {
+    mode: 'pc',
+    pc: [
+      { src: 'assets/4_planes_actividad_pc.png', cap: 'Vista Unificada: Objetivo + Notas + Subtareas + Planes Abajo' },
       { src: 'assets/4_plan_modal_pc.png', cap: 'Creación Inmediata de Plan durante la Reunión' }
     ],
     cel: [
@@ -71,7 +71,7 @@ const mediaConfig = {
       { src: 'assets/4_plan_modal_cel.jpg', cap: 'Registro de Plan en Celular', phone: true }
     ]
   },
-  s7: {
+  s8: {
     mode: 'pc',
     pc: [
       { src: 'assets/flujo_completo_track60.png', cap: 'Diagrama de Flujo Completo TRACK60 (Clic para ampliar)' }
@@ -80,9 +80,8 @@ const mediaConfig = {
   }
 };
 
-const indices = { s1: 0, s2: 0, s3: 0, s4: 0, s5: 0, s6: 0, s7: 0 };
+const indices = { s1: 0, s3: 0, s4: 0, s5: 0, s6: 0, s7: 0, s8: 0 };
 
-// Si abre desde móvil, priorizar vista celular donde exista
 if (window.innerWidth <= 768) {
   Object.keys(mediaConfig).forEach((k) => {
     if (mediaConfig[k].cel && mediaConfig[k].cel.length > 0) {

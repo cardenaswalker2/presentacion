@@ -13,7 +13,7 @@
       <span class="brand-badge">TRACK60</span>
       <div class="brand-text">
         <div class="brand-title">Standard Work · Grupo Darnel</div>
-        <small>Presentación Ejecutiva de Plataforma</small>
+        <small>Presentación Ejecutiva Minimalista</small>
       </div>
     </div>
     <nav class="nav-pills" id="navPills"></nav>
@@ -22,71 +22,70 @@
 
   <main class="stage">
 
-    <!-- SLIDE 1: PORTADA & OBJETIVO -->
-    <section class="slide active" data-title="1. Objetivo">
-      <div class="cover-wrap">
-        <div class="hero-card">
-          <div>
-            <span class="kicker" style="background: rgba(255,255,255,0.16); color: #fff;">Grupo Darnel · Standard Work</span>
-            <h1>Operación estandarizada y control real en cada planta.</h1>
-            <p>
-              <strong>TRACK60</strong> digitaliza la rutina operativa de Operadores, Supervisores y Jefes de Planta en Web y Móvil, reemplazando seguimientos manuales por trazabilidad en vivo.
-            </p>
-            <div class="hero-pillars">
-              <div class="pillar"><strong>🎯 Objetivo:</strong> asegurar que cada rutina crítica (Gemba, 5S, Calidad, Seguridad, Producción) se cumpla en su día y hora.</div>
-              <div class="pillar"><strong>🔄 Automatización:</strong> reinicio semanal automático según frecuencia (Diaria, Semanal, Quincenal, Mensual).</div>
-              <div class="pillar"><strong>🚩 Cierre efectivo:</strong> hallazgos y reuniones vinculados directamente a Planes de Acción validados.</div>
-            </div>
-          </div>
-          <div class="hero-stats">
-            <div class="stat-box"><strong>100%</strong><span>Trazabilidad</span></div>
-            <div class="stat-box"><strong>4 Roles</strong><span>Multi-nivel</span></div>
-            <div class="stat-box"><strong>Web + App</strong><span>PC y Android</span></div>
+    <!-- 1. PORTADA -->
+    <section class="slide active" data-title="1. Portada">
+      <div class="cover-grid">
+        <div class="cover-left">
+          <div><span class="kicker">Grupo Darnel · Standard Work</span></div>
+          <div class="cover-brand">TRACK60</div>
+          <div class="cover-tagline">Operación estandarizada y control real en cada planta.</div>
+          <p class="cover-desc">
+            Plataforma Web y Móvil para estandarizar rutinas diarias, semanales, quincenales y mensuales, registrar reuniones operativas y cerrar planes de acción con trazabilidad total.
+          </p>
+          <div class="cover-pillars">
+            <div class="pillar-box"><strong>Disciplina</strong><span>Rutinas claras por rol</span></div>
+            <div class="pillar-box"><strong>Tiempo Real</strong><span>Indicadores al instante</span></div>
+            <div class="pillar-box"><strong>Cero Papel</strong><span>Web + Android APK</span></div>
           </div>
         </div>
-
         <div class="showcase" id="showcase-s1"></div>
       </div>
     </section>
 
-    <!-- SLIDE 2: GRÁFICAS -->
-    <section class="slide" data-title="2. Gráficas">
+    <!-- 2. PARA QUÉ FUNCIONA (4 PASOS CON FLECHAS) -->
+    <section class="slide" data-title="2. Objetivo">
       <div class="slide-head">
         <div>
-          <span class="kicker">Módulo 1 · Visibilidad Gerencial</span>
-          <h2 class="slide-title">Gráficas e Indicadores de Cumplimiento</h2>
-          <p class="slide-sub">Tablero en tiempo real con avance semanal, ritmo diario, desempeño por área, exportación y consulta de semanas anteriores.</p>
-        </div>
-        <div class="device-switch" data-group="s2">
-          <button class="dev-btn active" onclick="setMode('s2','pc',this)">💻 PC</button>
-          <button class="dev-btn" onclick="setMode('s2','cel',this)">📱 Celular</button>
+          <span class="kicker">Objetivo de la Plataforma</span>
+          <h2 class="slide-title">¿Para qué funciona TRACK60?</h2>
+          <p class="slide-sub">Centraliza el Standard Work en 4 pasos conectados de principio a fin.</p>
         </div>
       </div>
-      <div class="split">
-        <div class="info-card">
-          <div>
-            <h3>📊 Qué mide este tablero</h3>
-            <ul class="bullet-list">
-              <li><span class="dot">1</span><span><strong>Cumplimiento General (%):</strong> anillo de avance semanal y resumen de hechas, pendientes y planes.</span></li>
-              <li><span class="dot">2</span><span><strong>Ritmo Diario (Lun–Sáb):</strong> barras por día para detectar cuellos de botella en la semana.</span></li>
-              <li><span class="dot">3</span><span><strong>Desempeño por Área:</strong> Operación, Calidad, Productividad, Proyectos y Mejora Continua.</span></li>
-              <li><span class="dot green">4</span><span><strong>Historial Semanal:</strong> selector para comparar la semana actual contra semanas anteriores.</span></li>
-              <li><span class="dot amber">5</span><span><strong>Exportar Excel y PDF:</strong> reportes ejecutivos listos en un clic.</span></li>
-            </ul>
-          </div>
-          <div class="tip-box">💡 Toca la captura para ampliarla o cambia entre vista PC y Celular.</div>
+
+      <div class="flow-steps">
+        <div class="step-card">
+          <div class="step-head">PASO 1 · ASIGNAR</div>
+          <div class="step-body">El Admin crea rutinas con frecuencia, horario sin cruces y responsable.</div>
         </div>
-        <div class="showcase" id="showcase-s2"></div>
+        <div class="flow-arrow">→</div>
+        <div class="step-card blue">
+          <div class="step-head">PASO 2 · EJECUTAR</div>
+          <div class="step-body">Cada colaborador ve su agenda diaria (Fija o Flexible) y completa subtareas.</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="step-card amber">
+          <div class="step-head">PASO 3 · CERRAR PLANES</div>
+          <div class="step-body">Desde actividades o reuniones se crean planes validados por Supervisión.</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="step-card green">
+          <div class="step-head">PASO 4 · MEDIR KPIS</div>
+          <div class="step-body">La gerencia consulta gráficas semanales, historial y exporta Excel/PDF.</div>
+        </div>
+      </div>
+
+      <div class="summary-banner">
+        Resultado: cero reprocesos semanales, visibilidad inmediata entre plantas y seguimiento real de cada compromiso.
       </div>
     </section>
 
-    <!-- SLIDE 3: ASIGNACIÓN -->
-    <section class="slide" data-title="3. Asignación">
+    <!-- 3. GRÁFICAS E INDICADORES -->
+    <section class="slide" data-title="3. Gráficas">
       <div class="slide-head">
         <div>
-          <span class="kicker">Módulo 2 · Gobernanza y Planeación</span>
-          <h2 class="slide-title">Asignación de Actividades para Todos</h2>
-          <p class="slide-sub">Creación guiada en 3 pasos para Super Admin y Admin de Planta, con frecuencias flexibles y control estricto de cruces horarios.</p>
+          <span class="kicker">1. Gráficas e Indicadores</span>
+          <h2 class="slide-title">Visibilidad de Cumplimiento en Tiempo Real</h2>
+          <p class="slide-sub">Mide el desempeño semanal, ritmo diario, avance por área y estado de planes.</p>
         </div>
         <div class="device-switch" data-group="s3">
           <button class="dev-btn active" onclick="setMode('s3','pc',this)">💻 PC</button>
@@ -94,30 +93,49 @@
         </div>
       </div>
       <div class="split">
-        <div class="info-card">
-          <div>
-            <h3>⚙️ Reglas de creación y asignación</h3>
-            <ul class="bullet-list">
-              <li><span class="dot">1</span><span><strong>Modalidad:</strong> <em>Ejecución Operativa</em> (checklist) o <em>Registro / Reunión</em>.</span></li>
-              <li><span class="dot">2</span><span><strong>Frecuencia:</strong> Diaria, Semanal, Quincenal, Mensual (1ª–4ª sem) o No se repite.</span></li>
-              <li><span class="dot">3</span><span><strong>Horario sugerido u opcional:</strong> si hay cruce con otra actividad, <strong>el sistema lo bloquea en rojo</strong>.</span></li>
-              <li><span class="dot amber">4</span><span><strong>Fija vs Flexible:</strong> define qué rutinas no se pueden mover y cuáles sí dentro de la semana.</span></li>
-              <li><span class="dot green">5</span><span><strong>Asignación permanente:</strong> se asigna una vez y se replica cada semana automáticamente.</span></li>
-            </ul>
+        <div class="callouts-col">
+          <div class="callout-row">
+            <div class="callout-card">
+              <span class="c-badge">1</span>
+              <div class="callout-text">
+                <strong>Cumplimiento y Selector Semanal</strong>
+                <span>Consulta la semana actual o cambia al historial de semanas anteriores.</span>
+              </div>
+            </div>
+            <span class="row-arrow navy">→</span>
           </div>
-          <div class="tip-box">💡 En la captura del Paso 2 se observa el bloqueo automático en rojo por cruce de horario.</div>
+          <div class="callout-row">
+            <div class="callout-card">
+              <span class="c-badge blue">2</span>
+              <div class="callout-text">
+                <strong>Ritmo Diario y Balance (Lun–Sáb)</strong>
+                <span>Detecta días con atrasos y compara hechas, pendientes y reprogramadas.</span>
+              </div>
+            </div>
+            <span class="row-arrow">→</span>
+          </div>
+          <div class="callout-row">
+            <div class="callout-card">
+              <span class="c-badge green">3</span>
+              <div class="callout-text">
+                <strong>Desempeño por Área + Excel / PDF</strong>
+                <span>Seguimiento por área operativa y exportación directa para reportes.</span>
+              </div>
+            </div>
+            <span class="row-arrow green">→</span>
+          </div>
         </div>
         <div class="showcase" id="showcase-s3"></div>
       </div>
     </section>
 
-    <!-- SLIDE 4: VISUAL ACTIVIDADES -->
-    <section class="slide" data-title="4. Mi Día">
+    <!-- 4. ASIGNACIÓN DE ACTIVIDADES -->
+    <section class="slide" data-title="4. Asignación">
       <div class="slide-head">
         <div>
-          <span class="kicker">Módulo 3 · Ejecución en Piso</span>
-          <h2 class="slide-title">Visual Limpia de Actividades (Mi Día)</h2>
-          <p class="slide-sub">El colaborador visualiza su agenda del día, su barra de progreso, subtareas y acciones permitidas según el día.</p>
+          <span class="kicker">2. Asignación de Actividades</span>
+          <h2 class="slide-title">Creación Guiada para Super Admin y Admin de Planta</h2>
+          <p class="slide-sub">Se asigna una sola vez y se repite automáticamente según su frecuencia.</p>
         </div>
         <div class="device-switch" data-group="s4">
           <button class="dev-btn active" onclick="setMode('s4','pc',this)">💻 PC</button>
@@ -125,29 +143,49 @@
         </div>
       </div>
       <div class="split">
-        <div class="info-card">
-          <div>
-            <h3>📱 Experiencia en Piso</h3>
-            <ul class="bullet-list">
-              <li><span class="dot">1</span><span><strong>Días Lun–Sáb en 1 fila:</strong> filtros rápidos por día y estado.</span></li>
-              <li><span class="dot green">2</span><span><strong>Control por fecha real:</strong> solo se completan actividades de hoy; las futuras quedan como <em>Próxima</em>.</span></li>
-              <li><span class="dot amber">3</span><span><strong>Días pasados:</strong> si es <em>Fija</em> queda cerrada como <em>No hecha</em>; si es <em>Flexible</em>, permite <em>Mover de día</em> y ajustar hora.</span></li>
-              <li><span class="dot">4</span><span><strong>Domingo:</strong> aviso de día sin actividades + resumen corto de lo que toca mañana Lunes.</span></li>
-            </ul>
+        <div class="callouts-col">
+          <div class="callout-row">
+            <div class="callout-card">
+              <span class="c-badge">1</span>
+              <div class="callout-text">
+                <strong>Frecuencia estilo Google Calendar</strong>
+                <span>Diaria, Semanal, Quincenal, Mensual (1ª–4ª semana) o No se repite.</span>
+              </div>
+            </div>
+            <span class="row-arrow navy">→</span>
           </div>
-          <div class="tip-box">💡 Las actividades y subtareas operan sin captura de fotos para cuidar privacidad y velocidad.</div>
+          <div class="callout-row">
+            <div class="callout-card">
+              <span class="c-badge blue">2</span>
+              <div class="callout-text">
+                <strong>Horario Opcional y Cero Cruces</strong>
+                <span>El responsable puede ajustar la hora; el sistema bloquea traslapes en rojo.</span>
+              </div>
+            </div>
+            <span class="row-arrow">→</span>
+          </div>
+          <div class="callout-row">
+            <div class="callout-card">
+              <span class="c-badge amber">3</span>
+              <div class="callout-text">
+                <strong>Estándar Fija vs Flexible</strong>
+                <span>Define qué tareas son fijas y cuáles se pueden mover en la semana.</span>
+              </div>
+            </div>
+            <span class="row-arrow amber">→</span>
+          </div>
         </div>
         <div class="showcase" id="showcase-s4"></div>
       </div>
     </section>
 
-    <!-- SLIDE 5: PLANES DE ACCIÓN -->
-    <section class="slide" data-title="5. Planes">
+    <!-- 5. VISUAL DE ACTIVIDADES -->
+    <section class="slide" data-title="5. Mi Día">
       <div class="slide-head">
         <div>
-          <span class="kicker">Módulo 4 · Seguimiento y Cierre</span>
-          <h2 class="slide-title">Múltiples Planes de Acción por Actividad</h2>
-          <p class="slide-sub">Cada actividad o reunión permite crear varios planes de acción, consultar su historial abajo y validarlos desde Supervisión.</p>
+          <span class="kicker">3. Visual de Actividades</span>
+          <h2 class="slide-title">Agenda Diaria Clara para el Colaborador (Mi Día)</h2>
+          <p class="slide-sub">Cada persona sabe qué hacer hoy, qué sigue y qué días ya cerraron.</p>
         </div>
         <div class="device-switch" data-group="s5">
           <button class="dev-btn active" onclick="setMode('s5','pc',this)">💻 PC</button>
@@ -155,71 +193,185 @@
         </div>
       </div>
       <div class="split">
-        <div class="info-card">
-          <div>
-            <h3>🚩 Trazabilidad de Compromisos</h3>
-            <ul class="bullet-list">
-              <li><span class="dot">1</span><span><strong>Varios planes por rutina:</strong> botón <em>+ Nuevo Plan</em> e historial de todos los planes en la parte inferior.</span></li>
-              <li><span class="dot">2</span><span><strong>Campos claros:</strong> descripción, responsable, fecha planeada, porcentaje de avance y cierre.</span></li>
-              <li><span class="dot green">3</span><span><strong>Candado al cumplir:</strong> al pasar a <em>Cumplido 100%</em> queda bloqueado contra cambios.</span></li>
-              <li><span class="dot amber">4</span><span><strong>Control del Supervisor:</strong> valida planes (<em>Aprobar 100%</em> o <em>Solicitar Ajuste 50%</em>).</span></li>
-            </ul>
+        <div class="callouts-col">
+          <div class="callout-row">
+            <div class="callout-card">
+              <span class="c-badge">1</span>
+              <div class="callout-text">
+                <strong>Días Lun–Sáb en 1 Fila</strong>
+                <span>Navegación rápida por día con barra de progreso de jornada.</span>
+              </div>
+            </div>
+            <span class="row-arrow navy">→</span>
           </div>
-          <div class="tip-box">💡 Usa las pestañas debajo de la imagen para recorrer: Actividad, Nuevo Plan y Tablero.</div>
+          <div class="callout-row">
+            <div class="callout-card">
+              <span class="c-badge blue">2</span>
+              <div class="callout-text">
+                <strong>Regla de Días Pasados</strong>
+                <span>Fija sin hacer = 'No hecha' (cerrada). Flexible = 'Mover de día'.</span>
+              </div>
+            </div>
+            <span class="row-arrow">→</span>
+          </div>
+          <div class="callout-row">
+            <div class="callout-card">
+              <span class="c-badge green">3</span>
+              <div class="callout-text">
+                <strong>Domingo Inteligente</strong>
+                <span>Muestra día sin actividades + resumen corto de lo que toca el Lunes.</span>
+              </div>
+            </div>
+            <span class="row-arrow green">→</span>
+          </div>
         </div>
         <div class="showcase" id="showcase-s5"></div>
       </div>
     </section>
 
-    <!-- SLIDE 6: REUNIÓN DIARIA -->
-    <section class="slide" data-title="6. Reunión Diaria">
+    <!-- 6. PLANES DE ACCIÓN -->
+    <section class="slide" data-title="6. Planes">
       <div class="slide-head">
         <div>
-          <span class="kicker">Módulo 5 · Reuniones Operativas</span>
-          <h2 class="slide-title">Planes de Acción dentro de la Reunión Diaria</h2>
-          <p class="slide-sub">Vista unificada para reuniones (Piso Operacional, Poliolefina, RMNC, 1:1): acuerdos, subtareas y planes en un mismo lugar.</p>
+          <span class="kicker">4. Planes de Acción</span>
+          <h2 class="slide-title">Múltiples Planes y Validación de Supervisión</h2>
+          <p class="slide-sub">Crea uno o varios planes por actividad, con historial visible abajo.</p>
+        </div>
+        <div class="device-switch" data-group="s6">
+          <button class="dev-btn active" onclick="setMode('s6','pc',this)">💻 PC</button>
+          <button class="dev-btn" onclick="setMode('s6','cel',this)">📱 Celular</button>
         </div>
       </div>
       <div class="split">
-        <div class="info-card">
-          <div>
-            <h3>👥 Qué se hace dentro de cada reunión</h3>
-            <ul class="bullet-list">
-              <li><span class="dot">1</span><span><strong>Objetivo visible en lectura:</strong> sin campos repetitivos ni formularios largos.</span></li>
-              <li><span class="dot">2</span><span><strong>Notas y Acuerdos:</strong> registro rápido de lo tratado durante la sesión.</span></li>
-              <li><span class="dot green">3</span><span><strong>Subtareas + Múltiples Planes:</strong> en la misma ventana se verifican puntos y se asignan planes de acción.</span></li>
-              <li><span class="dot amber">4</span><span><strong>Historial abajo:</strong> todos los compromisos generados quedan listados debajo para dar seguimiento.</span></li>
-            </ul>
+        <div class="callouts-col">
+          <div class="callout-row">
+            <div class="callout-card">
+              <span class="c-badge">1</span>
+              <div class="callout-text">
+                <strong>Varios Planes por Actividad</strong>
+                <span>Botón '+ Nuevo Plan' e historial ordenado en la parte inferior.</span>
+              </div>
+            </div>
+            <span class="row-arrow navy">→</span>
           </div>
-          <div class="tip-box">💡 Cero actas sueltas en Word o Excel: todo queda ligado a la reunión y a los indicadores.</div>
+          <div class="callout-row">
+            <div class="callout-card">
+              <span class="c-badge green">2</span>
+              <div class="callout-text">
+                <strong>Candado al Cumplir (100%)</strong>
+                <span>Cuando un plan llega a Cumplido queda bloqueado en solo lectura.</span>
+              </div>
+            </div>
+            <span class="row-arrow green">→</span>
+          </div>
+          <div class="callout-row">
+            <div class="callout-card">
+              <span class="c-badge amber">3</span>
+              <div class="callout-text">
+                <strong>Validación del Supervisor</strong>
+                <span>Puede Aprobar (100%) o Solicitar Ajuste (devuelve a 50%).</span>
+              </div>
+            </div>
+            <span class="row-arrow amber">→</span>
+          </div>
         </div>
         <div class="showcase" id="showcase-s6"></div>
       </div>
     </section>
 
-    <!-- SLIDE 7: FLUJO COMPLETO -->
-    <section class="slide" data-title="7. Flujo Completo">
+    <!-- 7. REUNIÓN DIARIA -->
+    <section class="slide" data-title="7. Reunión">
       <div class="slide-head">
         <div>
-          <span class="kicker">Arquitectura End-to-End</span>
-          <h2 class="slide-title">Flujo Completo del Sistema TRACK60</h2>
-          <p class="slide-sub">Ciclo integral desde la planeación corporativa hasta la ejecución diaria en planta y la toma de decisiones gerencial.</p>
+          <span class="kicker">5. Reunión Diaria</span>
+          <h2 class="slide-title">Planes de Acción Dentro de la Reunión Operativa</h2>
+          <p class="slide-sub">Vista unificada: objetivo, notas de reunión, subtareas y planes en un solo lugar.</p>
+        </div>
+        <div class="device-switch" data-group="s7">
+          <button class="dev-btn active" onclick="setMode('s7','pc',this)">💻 PC</button>
+          <button class="dev-btn" onclick="setMode('s7','cel',this)">📱 Celular</button>
         </div>
       </div>
       <div class="split">
-        <div class="info-card">
-          <div>
-            <h3>🚀 Beneficios Clave para Grupo Darnel</h3>
-            <ul class="bullet-list">
-              <li><span class="dot green">✓</span><span><strong>Estandarización real:</strong> todas las plantas bajo la misma disciplina operativa.</span></li>
-              <li><span class="dot green">✓</span><span><strong>Cero reproceso semanal:</strong> frecuencias automáticas y conservación de responsables.</span></li>
-              <li><span class="dot">✓</span><span><strong>Cero traslapes:</strong> bloqueo automático de cruces horarios al crear y reprogramar.</span></li>
-              <li><span class="dot amber">✓</span><span><strong>Listo para operar:</strong> disponible en Web corporativa y Android APK.</span></li>
-            </ul>
+        <div class="callouts-col">
+          <div class="callout-row">
+            <div class="callout-card">
+              <span class="c-badge">1</span>
+              <div class="callout-text">
+                <strong>Sin Formularios Repetidos</strong>
+                <span>Objetivo de la reunión visible arriba + campo directo de acuerdos.</span>
+              </div>
+            </div>
+            <span class="row-arrow navy">→</span>
           </div>
-          <div class="tip-box">💡 Toca el diagrama para ampliarlo en pantalla completa durante la exposición.</div>
+          <div class="callout-row">
+            <div class="callout-card">
+              <span class="c-badge blue">2</span>
+              <div class="callout-text">
+                <strong>Subtareas + Nuevo Plan</strong>
+                <span>En la misma sesión se verifican pasos y se crean compromisos.</span>
+              </div>
+            </div>
+            <span class="row-arrow">→</span>
+          </div>
+          <div class="callout-row">
+            <div class="callout-card">
+              <span class="c-badge green">3</span>
+              <div class="callout-text">
+                <strong>Historial de Planes Abajo</strong>
+                <span>Todos los planes generados quedan visibles para seguimiento.</span>
+              </div>
+            </div>
+            <span class="row-arrow green">→</span>
+          </div>
         </div>
         <div class="showcase" id="showcase-s7"></div>
+      </div>
+    </section>
+
+    <!-- 8. FLUJO COMPLETO Y CIERRE -->
+    <section class="slide" data-title="8. Flujo">
+      <div class="slide-head">
+        <div>
+          <span class="kicker">6. Arquitectura End-to-End</span>
+          <h2 class="slide-title">Flujo Completo del Sistema TRACK60</h2>
+          <p class="slide-sub">Ciclo cerrado desde la planeación corporativa hasta la ejecución y control gerencial.</p>
+        </div>
+      </div>
+      <div class="split">
+        <div class="callouts-col">
+          <div class="callout-row">
+            <div class="callout-card">
+              <span class="c-badge">✓</span>
+              <div class="callout-text">
+                <strong>Estandarización Multi-Planta</strong>
+                <span>Todas las plantas operando bajo la misma metodología.</span>
+              </div>
+            </div>
+            <span class="row-arrow navy">→</span>
+          </div>
+          <div class="callout-row">
+            <div class="callout-card">
+              <span class="c-badge blue">✓</span>
+              <div class="callout-text">
+                <strong>Reinicio Semanal Automático</strong>
+                <span>Cero trabajo manual cada lunes; hereda responsables y frecuencias.</span>
+              </div>
+            </div>
+            <span class="row-arrow">→</span>
+          </div>
+          <div class="callout-row">
+            <div class="callout-card">
+              <span class="c-badge green">✓</span>
+              <div class="callout-text">
+                <strong>Listo en Web y Android APK</strong>
+                <span>Operación rápida, segura y sin captura de fotos.</span>
+              </div>
+            </div>
+            <span class="row-arrow green">→</span>
+          </div>
+        </div>
+        <div class="showcase" id="showcase-s8"></div>
       </div>
     </section>
 
@@ -227,8 +379,8 @@
 
   <footer class="bottombar">
     <div class="progress-wrap">
-      <span id="slideCounter" style="font-size:13px; font-weight:800; color:var(--navy); min-width:48px;">1 / 7</span>
-      <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:14.28%;"></div></div>
+      <span id="slideCounter" style="font-size:13px; font-weight:800; color:var(--navy); min-width:48px;">1 / 8</span>
+      <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:12.5%;"></div></div>
     </div>
     <div class="bottom-btns">
       <button class="btn-nav" id="prevBtn" onclick="changeSlide(-1)">← Anterior</button>
