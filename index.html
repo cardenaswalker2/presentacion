@@ -4,421 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TRACK60 · Standard Work — Presentación Ejecutiva</title>
-  <style>
-    :root {
-      --navy: #002F6C;
-      --navy-dark: #001B42;
-      --blue: #007AFF;
-      --green: #16A34A;
-      --amber: #D97706;
-      --bg: #EEF2F7;
-      --card: #FFFFFF;
-      --text: #0F172A;
-      --muted: #475569;
-      --border: #CBD5E1;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      height: 100vh;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* TOPBAR */
-    .topbar {
-      height: 60px;
-      background: var(--navy-dark);
-      border-bottom: 1px solid rgba(255,255,255,0.14);
-      padding: 0 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      color: #fff;
-      flex-shrink: 0;
-    }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 16px; }
-    .brand-badge {
-      background: linear-gradient(135deg, var(--blue), #2563EB);
-      padding: 6px 11px;
-      border-radius: 9px;
-      font-size: 13px;
-    }
-    .brand small { display: block; font-weight: 500; font-size: 11px; color: #93C5FD; }
-
-    .nav-pills { display: flex; gap: 6px; overflow-x: auto; max-width: 60vw; padding: 4px 0; }
-    .nav-pill {
-      background: rgba(255,255,255,0.08);
-      color: #CBD5E1;
-      border: 1px solid rgba(255,255,255,0.14);
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s;
-    }
-    .nav-pill:hover { background: rgba(255,255,255,0.18); color: #fff; }
-    .nav-pill.active {
-      background: var(--blue);
-      color: #fff;
-      border-color: var(--blue);
-      box-shadow: 0 4px 14px rgba(0,122,255,0.38);
-    }
-
-    .btn-icon {
-      background: rgba(255,255,255,0.12);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 10px;
-      padding: 8px 14px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-icon:hover { background: rgba(255,255,255,0.22); }
-
-    /* STAGE */
-    .stage { flex: 1; position: relative; overflow: hidden; }
-    .slide {
-      position: absolute;
-      inset: 0;
-      padding: 22px 32px 72px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateX(24px);
-      transition: opacity 0.3s ease, transform 0.3s ease;
-    }
-    .slide.active { opacity: 1; pointer-events: auto; transform: translateX(0); }
-
-    /* HEADER */
-    .slide-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      border-bottom: 2px solid #DBEAFE;
-      padding-bottom: 10px;
-      flex-shrink: 0;
-    }
-    .kicker {
-      display: inline-block;
-      background: #DBEAFE;
-      color: var(--navy);
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 4px;
-    }
-    .slide-title { font-size: 28px; font-weight: 800; color: var(--navy); letter-spacing: -0.4px; }
-    .slide-sub { font-size: 14.5px; color: var(--muted); margin-top: 2px; }
-
-    /* DEVICE SWITCH */
-    .device-switch {
-      display: inline-flex;
-      background: #DCE4EE;
-      padding: 4px;
-      border-radius: 12px;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-    .dev-btn {
-      border: none;
-      background: transparent;
-      padding: 8px 16px;
-      border-radius: 9px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-    }
-    .dev-btn.active { background: #fff; color: var(--navy); box-shadow: 0 2px 8px rgba(15,23,42,0.12); }
-
-    /* MAIN SPLIT (33% INFO / 67% BIG SHOWCASE) */
-    .split {
-      flex: 1;
-      min-height: 0;
-      display: grid;
-      grid-template-columns: 380px 1fr;
-      gap: 20px;
-    }
-    @media (max-width: 1080px) {
-      .split { grid-template-columns: 1fr; overflow-y: auto; }
-    }
-
-    .info-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow-y: auto;
-    }
-    .info-card h3 {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
-    .bullet-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 11px;
-      font-size: 15px;
-      line-height: 1.48;
-      color: #1E293B;
-    }
-    .dot {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      background: #DBEAFE;
-      color: var(--navy);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 13px;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-    .dot.green { background: #DCFCE7; color: var(--green); }
-    .dot.amber { background: #FEF3C7; color: var(--amber); }
-
-    .tip-box {
-      margin-top: 16px;
-      padding: 12px 14px;
-      background: #F8FAFC;
-      border: 1px solid #E2E8F0;
-      border-left: 4px solid var(--blue);
-      border-radius: 10px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    /* BIG SHOWCASE STAGE */
-    .showcase {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 14px 18px;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-      position: relative;
-    }
-    .showcase-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 10px;
-      flex-shrink: 0;
-    }
-    .showcase-caption {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--navy);
-    }
-    .showcase-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .car-btn {
-      border: 1px solid var(--border);
-      background: #F8FAFC;
-      color: var(--navy);
-      padding: 6px 12px;
-      border-radius: 9px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .car-btn:hover { background: #E2E8F0; }
-    .car-count { font-size: 12.5px; font-weight: 700; color: var(--muted); min-width: 44px; text-align: center; }
-
-    .showcase-frame {
-      flex: 1;
-      min-height: 0;
-      background: #F1F5F9;
-      border: 1px solid #E2E8F0;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px;
-      cursor: zoom-in;
-      overflow: hidden;
-    }
-    .showcase-frame.phone-mode {
-      background: #0F172A;
-    }
-    .showcase-frame img {
-      max-width: 100%;
-      max-height: 100%;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      border-radius: 10px;
-      box-shadow: 0 8px 26px rgba(15, 23, 42, 0.16);
-    }
-
-    .thumb-strip {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-      overflow-x: auto;
-      flex-shrink: 0;
-      padding-bottom: 2px;
-    }
-    .thumb-btn {
-      border: 2px solid transparent;
-      background: #F8FAFC;
-      border-radius: 9px;
-      padding: 5px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-      white-space: nowrap;
-      border-color: #E2E8F0;
-    }
-    .thumb-btn.active {
-      background: #EFF6FF;
-      color: var(--navy);
-      border-color: var(--blue);
-    }
-
-    /* SLIDE 1 PORTADA */
-    .cover-wrap {
-      flex: 1;
-      min-height: 0;
-      display: grid;
-      grid-template-columns: 1.05fr 1.15fr;
-      gap: 20px;
-    }
-    @media (max-width: 1080px) { .cover-wrap { grid-template-columns: 1fr; overflow-y: auto; } }
-    .hero-card {
-      background: linear-gradient(145deg, var(--navy-dark) 0%, var(--navy) 60%, #0A4EA3 100%);
-      color: #fff;
-      border-radius: 22px;
-      padding: 28px 30px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 18px 40px rgba(0, 47, 108, 0.25);
-    }
-    .hero-card h1 { font-size: 36px; font-weight: 900; line-height: 1.12; margin: 10px 0 14px; }
-    .hero-card p { font-size: 15.5px; color: #DBEAFE; line-height: 1.55; }
-    .hero-pillars {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-top: 18px;
-    }
-    .pillar {
-      background: rgba(255,255,255,0.1);
-      border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 12px;
-      padding: 11px 14px;
-      font-size: 14px;
-      color: #EFF6FF;
-    }
-    .pillar strong { color: #fff; }
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 16px;
-    }
-    .stat-box {
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
-    }
-    .stat-box strong { display: block; font-size: 20px; }
-    .stat-box span { font-size: 12px; color: #BFDBFE; }
-
-    /* BOTTOMBAR */
-    .bottombar {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      height: 54px;
-      background: rgba(255,255,255,0.97);
-      border-top: 1px solid var(--border);
-      padding: 0 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      z-index: 20;
-    }
-    .progress-wrap { display: flex; align-items: center; gap: 12px; flex: 1; max-width: 380px; }
-    .progress-track { flex: 1; height: 7px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
-    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--navy), var(--blue)); transition: width 0.3s; }
-    .btn-nav {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--navy);
-      padding: 8px 18px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-nav.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .btn-nav:disabled { opacity: 0.4; cursor: not-allowed; }
-
-    /* LIGHTBOX */
-    .lightbox {
-      position: fixed; inset: 0;
-      background: rgba(2, 6, 23, 0.9);
-      display: none; align-items: center; justify-content: center;
-      flex-direction: column; gap: 12px; padding: 20px; z-index: 100;
-    }
-    .lightbox.open { display: flex; }
-    .lightbox img { max-width: 96vw; max-height: 86vh; border-radius: 12px; background: #fff; }
-    .lightbox-cap { color: #E2E8F0; font-size: 15px; font-weight: 600; }
-    .lightbox-close {
-      position: absolute; top: 16px; right: 24px;
-      background: rgba(255,255,255,0.18); color: #fff; border: none;
-      border-radius: 999px; width: 42px; height: 42px; font-size: 20px; cursor: pointer;
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
   <header class="topbar">
     <div class="brand">
       <span class="brand-badge">TRACK60</span>
-      <div>
-        Standard Work · Grupo Darnel
+      <div class="brand-text">
+        <div class="brand-title">Standard Work · Grupo Darnel</div>
         <small>Presentación Ejecutiva de Plataforma</small>
       </div>
     </div>
     <nav class="nav-pills" id="navPills"></nav>
-    <button class="btn-icon" onclick="toggleFullscreen()">⛶ Pantalla Completa</button>
+    <button class="btn-icon" onclick="toggleFullscreen()">⛶ Pantalla</button>
   </header>
 
   <main class="stage">
@@ -459,8 +58,8 @@
           <p class="slide-sub">Tablero en tiempo real con avance semanal, ritmo diario, desempeño por área, exportación y consulta de semanas anteriores.</p>
         </div>
         <div class="device-switch" data-group="s2">
-          <button class="dev-btn active" onclick="setMode('s2','pc',this)">💻 Vista PC</button>
-          <button class="dev-btn" onclick="setMode('s2','cel',this)">📱 Vista Celular</button>
+          <button class="dev-btn active" onclick="setMode('s2','pc',this)">💻 PC</button>
+          <button class="dev-btn" onclick="setMode('s2','cel',this)">📱 Celular</button>
         </div>
       </div>
       <div class="split">
@@ -475,7 +74,7 @@
               <li><span class="dot amber">5</span><span><strong>Exportar Excel y PDF:</strong> reportes ejecutivos listos en un clic.</span></li>
             </ul>
           </div>
-          <div class="tip-box">💡 Haz clic sobre la imagen o usa las pestañas para cambiar entre vistas de PC y Celular.</div>
+          <div class="tip-box">💡 Toca la captura para ampliarla o cambia entre vista PC y Celular.</div>
         </div>
         <div class="showcase" id="showcase-s2"></div>
       </div>
@@ -490,8 +89,8 @@
           <p class="slide-sub">Creación guiada en 3 pasos para Super Admin y Admin de Planta, con frecuencias flexibles y control estricto de cruces horarios.</p>
         </div>
         <div class="device-switch" data-group="s3">
-          <button class="dev-btn active" onclick="setMode('s3','pc',this)">💻 Vista PC</button>
-          <button class="dev-btn" onclick="setMode('s3','cel',this)">📱 Vista Celular</button>
+          <button class="dev-btn active" onclick="setMode('s3','pc',this)">💻 PC</button>
+          <button class="dev-btn" onclick="setMode('s3','cel',this)">📱 Celular</button>
         </div>
       </div>
       <div class="split">
@@ -517,12 +116,12 @@
       <div class="slide-head">
         <div>
           <span class="kicker">Módulo 3 · Ejecución en Piso</span>
-          <h2 class="slide-title">Visual Limpia de Actividades (`Mi Día`)</h2>
+          <h2 class="slide-title">Visual Limpia de Actividades (Mi Día)</h2>
           <p class="slide-sub">El colaborador visualiza su agenda del día, su barra de progreso, subtareas y acciones permitidas según el día.</p>
         </div>
         <div class="device-switch" data-group="s4">
-          <button class="dev-btn active" onclick="setMode('s4','pc',this)">💻 Vista PC</button>
-          <button class="dev-btn" onclick="setMode('s4','cel',this)">📱 Vista Celular</button>
+          <button class="dev-btn active" onclick="setMode('s4','pc',this)">💻 PC</button>
+          <button class="dev-btn" onclick="setMode('s4','cel',this)">📱 Celular</button>
         </div>
       </div>
       <div class="split">
@@ -551,8 +150,8 @@
           <p class="slide-sub">Cada actividad o reunión permite crear varios planes de acción, consultar su historial abajo y validarlos desde Supervisión.</p>
         </div>
         <div class="device-switch" data-group="s5">
-          <button class="dev-btn active" onclick="setMode('s5','pc',this)">💻 Vista PC</button>
-          <button class="dev-btn" onclick="setMode('s5','cel',this)">📱 Vista Celular</button>
+          <button class="dev-btn active" onclick="setMode('s5','pc',this)">💻 PC</button>
+          <button class="dev-btn" onclick="setMode('s5','cel',this)">📱 Celular</button>
         </div>
       </div>
       <div class="split">
@@ -566,7 +165,7 @@
               <li><span class="dot amber">4</span><span><strong>Control del Supervisor:</strong> valida planes (<em>Aprobar 100%</em> o <em>Solicitar Ajuste 50%</em>).</span></li>
             </ul>
           </div>
-          <div class="tip-box">💡 Usa las pestañas arriba de la imagen para ver: Actividad con historial, Modal de Nuevo Plan y Tablero de Planes.</div>
+          <div class="tip-box">💡 Usa las pestañas debajo de la imagen para recorrer: Actividad, Nuevo Plan y Tablero.</div>
         </div>
         <div class="showcase" id="showcase-s5"></div>
       </div>
@@ -618,7 +217,7 @@
               <li><span class="dot amber">✓</span><span><strong>Listo para operar:</strong> disponible en Web corporativa y Android APK.</span></li>
             </ul>
           </div>
-          <div class="tip-box">💡 Haz clic sobre el diagrama para abrirlo en pantalla completa durante la exposición.</div>
+          <div class="tip-box">💡 Toca el diagrama para ampliarlo en pantalla completa durante la exposición.</div>
         </div>
         <div class="showcase" id="showcase-s7"></div>
       </div>
@@ -628,10 +227,10 @@
 
   <footer class="bottombar">
     <div class="progress-wrap">
-      <span id="slideCounter" style="font-size:13px; font-weight:800; color:var(--navy); min-width:54px;">1 / 7</span>
+      <span id="slideCounter" style="font-size:13px; font-weight:800; color:var(--navy); min-width:48px;">1 / 7</span>
       <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:14.28%;"></div></div>
     </div>
-    <div style="display:flex; gap:10px;">
+    <div class="bottom-btns">
       <button class="btn-nav" id="prevBtn" onclick="changeSlide(-1)">← Anterior</button>
       <button class="btn-nav primary" id="nextBtn" onclick="changeSlide(1)">Siguiente →</button>
     </div>
@@ -643,197 +242,6 @@
     <div class="lightbox-cap" id="lightboxCap"></div>
   </div>
 
-  <script>
-    const mediaConfig = {
-      s1: {
-        mode: 'pc',
-        pc: [
-          { src: 'assets/0_login_pc.jpg', cap: 'Acceso Web Corporativo (PC)' },
-          { src: 'assets/0_login_cel.jpg', cap: 'Acceso Móvil (Cédula / PIN)', phone: true }
-        ],
-        cel: []
-      },
-      s2: {
-        mode: 'pc',
-        pc: [
-          { src: 'assets/1_indicadores_pc_1.png', cap: 'Cumplimiento, Ritmo Diario y Balance (PC)' },
-          { src: 'assets/1_indicadores_pc_2.png', cap: 'Desempeño por Área y Planes de Acción (PC)' }
-        ],
-        cel: [
-          { src: 'assets/1_indicadores_cel_1.jpg', cap: 'Cumplimiento y Selector de Semana (Celular)', phone: true },
-          { src: 'assets/1_indicadores_cel_2.jpg', cap: 'Balance y Desempeño por Área (Celular)', phone: true },
-          { src: 'assets/1_indicadores_cel_3.jpg', cap: 'Resumen de Planes de Acción (Celular)', phone: true }
-        ]
-      },
-      s3: {
-        mode: 'pc',
-        pc: [
-          { src: 'assets/2_asignacion_pc_1.png', cap: 'Paso 1: Modalidad, Planta y Responsable (PC)' },
-          { src: 'assets/2_asignacion_pc_2.png', cap: 'Paso 2: Frecuencia, Días y Alerta de Cruce (PC)' },
-          { src: 'assets/2_asignacion_pc_3.png', cap: 'Paso 3: Checklist de Subtareas y Envío (PC)' }
-        ],
-        cel: [
-          { src: 'assets/2_asignacion_cel_1.jpg', cap: 'Paso 1: Qué y Quién (Celular)', phone: true },
-          { src: 'assets/2_asignacion_cel_2.jpg', cap: 'Paso 2: Horario y Bloqueo de Cruce (Celular)', phone: true },
-          { src: 'assets/2_asignacion_cel_3.jpg', cap: 'Paso 2: Frecuencia y Días en 1 Fila (Celular)', phone: true },
-          { src: 'assets/2_asignacion_cel_4.jpg', cap: 'Paso 3: Subtareas y Envío (Celular)', phone: true }
-        ]
-      },
-      s4: {
-        mode: 'pc',
-        pc: [
-          { src: 'assets/3_actividades_pc_1.png', cap: 'Tablero Mi Día con Progreso y Filtros (PC)' },
-          { src: 'assets/4_planes_actividad_pc.png', cap: 'Detalle de Ejecución: Subtareas + Planes (PC)' }
-        ],
-        cel: [
-          { src: 'assets/3_actividades_cel_1.jpg', cap: 'Tablero Mi Día (Celular)', phone: true },
-          { src: 'assets/4_planes_actividad_cel.jpg', cap: 'Detalle de Ejecución (Celular)', phone: true }
-        ]
-      },
-      s5: {
-        mode: 'pc',
-        pc: [
-          { src: 'assets/4_planes_actividad_pc.png', cap: 'Historial de Planes Abajo dentro de la Actividad (PC)' },
-          { src: 'assets/4_plan_modal_pc.png', cap: 'Formulario de Nuevo Plan de Acción (PC)' },
-          { src: 'assets/4_planes_lista_pc.png', cap: 'Tablero Consolidado de Planes (PC)' }
-        ],
-        cel: [
-          { src: 'assets/4_planes_actividad_cel.jpg', cap: 'Actividad con Botón + Nuevo Plan (Celular)', phone: true },
-          { src: 'assets/4_plan_modal_cel.jpg', cap: 'Formulario Nuevo Plan (Celular)', phone: true },
-          { src: 'assets/4_planes_lista_cel.jpg', cap: 'Tablero de Planes con Candado Cumplido (Celular)', phone: true }
-        ]
-      },
-      s6: {
-        mode: 'pc',
-        pc: [
-          { src: 'assets/4_planes_actividad_pc.png', cap: 'Estructura Unificada: Notas + Subtareas + Nuevo Plan + Historial Abajo' },
-          { src: 'assets/4_plan_modal_pc.png', cap: 'Creación Inmediata de Plan durante la Reunión' }
-        ],
-        cel: []
-      },
-      s7: {
-        mode: 'pc',
-        pc: [
-          { src: 'assets/flujo_completo_track60.png', cap: 'Diagrama de Flujo Completo TRACK60 (Clic para ampliar)' }
-        ],
-        cel: []
-      }
-    };
-
-    const indices = { s1: 0, s2: 0, s3: 0, s4: 0, s5: 0, s6: 0, s7: 0 };
-
-    function renderShowcase(key) {
-      const container = document.getElementById(`showcase-${key}`);
-      const cfg = mediaConfig[key];
-      const list = cfg[cfg.mode] || cfg.pc;
-      if (!list.length) return;
-      const idx = Math.min(indices[key] || 0, list.length - 1);
-      indices[key] = idx;
-      const item = list[idx];
-
-      container.innerHTML = `
-        <div class="showcase-bar">
-          <div class="showcase-caption">${item.cap}</div>
-          ${list.length > 1 ? `
-            <div class="showcase-controls">
-              <button class="car-btn" onclick="stepShowcase('${key}', -1)">◀ Anterior</button>
-              <span class="car-count">${idx + 1} / ${list.length}</span>
-              <button class="car-btn" onclick="stepShowcase('${key}', 1)">Siguiente ▶</button>
-            </div>
-          ` : ''}
-        </div>
-        <div class="showcase-frame ${item.phone ? 'phone-mode' : ''}" onclick="openLightboxSrc('${item.src}', '${item.cap.replace(/'/g, "\\'")}')">
-          <img src="${item.src}" alt="${item.cap}" />
-        </div>
-        ${list.length > 1 ? `
-          <div class="thumb-strip">
-            ${list.map((it, i) => `
-              <button class="thumb-btn ${i === idx ? 'active' : ''}" onclick="selectShowcase('${key}', ${i})">
-                ${i + 1}. ${it.cap.replace(/ \((PC|Celular)\)/, '')}
-              </button>
-            `).join('')}
-          </div>
-        ` : ''}
-      `;
-    }
-
-    function stepShowcase(key, delta) {
-      const cfg = mediaConfig[key];
-      const list = cfg[cfg.mode] || cfg.pc;
-      indices[key] = (indices[key] + delta + list.length) % list.length;
-      renderShowcase(key);
-    }
-
-    function selectShowcase(key, idx) {
-      indices[key] = idx;
-      renderShowcase(key);
-    }
-
-    function setMode(key, mode, btn) {
-      const parent = btn.closest('.device-switch');
-      parent.querySelectorAll('.dev-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      mediaConfig[key].mode = mode;
-      indices[key] = 0;
-      renderShowcase(key);
-    }
-
-    // Slides nav
-    const slides = Array.from(document.querySelectorAll('.slide'));
-    const navPills = document.getElementById('navPills');
-    let current = 0;
-
-    slides.forEach((s, idx) => {
-      const btn = document.createElement('button');
-      btn.className = 'nav-pill' + (idx === 0 ? ' active' : '');
-      btn.textContent = s.dataset.title;
-      btn.onclick = () => goToSlide(idx);
-      navPills.appendChild(btn);
-    });
-
-    function goToSlide(index) {
-      current = Math.max(0, Math.min(slides.length - 1, index));
-      slides.forEach((s, i) => s.classList.toggle('active', i === current));
-      Array.from(navPills.children).forEach((p, i) => p.classList.toggle('active', i === current));
-      document.getElementById('slideCounter').textContent = `${current + 1} / ${slides.length}`;
-      document.getElementById('progressFill').style.width = `${((current + 1) / slides.length) * 100}%`;
-      document.getElementById('prevBtn').disabled = current === 0;
-      document.getElementById('nextBtn').disabled = current === slides.length - 1;
-    }
-
-    function changeSlide(delta) { goToSlide(current + delta); }
-
-    function openLightboxSrc(src, cap) {
-      document.getElementById('lightboxImg').src = src;
-      document.getElementById('lightboxCap').textContent = cap;
-      document.getElementById('lightbox').classList.add('open');
-    }
-
-    function closeLightbox(e, force = false) {
-      if (force || e.target.id === 'lightbox') {
-        document.getElementById('lightbox').classList.remove('open');
-      }
-    }
-
-    function toggleFullscreen() {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen().catch(() => {});
-      } else {
-        document.exitFullscreen().catch(() => {});
-      }
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (document.getElementById('lightbox').classList.contains('open')) {
-        if (e.key === 'Escape') closeLightbox(e, true);
-        return;
-      }
-      if (e.key === 'ArrowRight' || e.key === 'PageDown') changeSlide(1);
-      if (e.key === 'ArrowLeft' || e.key === 'PageUp') changeSlide(-1);
-    });
-
-    Object.keys(mediaConfig).forEach(renderShowcase);
-    goToSlide(0);
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>
