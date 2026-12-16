@@ -1,6 +1,6 @@
 const mediaConfig = {
   s1: {
-    mode: 'pc',
+    mode: 'cel',
     pc: [
       { src: 'assets/0_login_pc.jpg', cap: 'Acceso Web Corporativo (PC)' },
       { src: 'assets/0_login_cel.jpg', cap: 'Acceso Móvil (Cédula / PIN)', phone: true }
@@ -11,7 +11,7 @@ const mediaConfig = {
     ]
   },
   s3: {
-    mode: 'pc',
+    mode: 'cel',
     pc: [
       { src: 'assets/1_indicadores_pc_1.png', cap: 'Cumplimiento, Ritmo Diario y Balance (PC)' },
       { src: 'assets/1_indicadores_pc_2.png', cap: 'Desempeño por Área y Planes de Acción (PC)' }
@@ -23,7 +23,7 @@ const mediaConfig = {
     ]
   },
   s4: {
-    mode: 'pc',
+    mode: 'cel',
     pc: [
       { src: 'assets/2_asignacion_pc_2.png', cap: 'Asignación: Frecuencia, Días y Control de Cruces (PC)' },
       { src: 'assets/2_asignacion_pc_1.png', cap: 'Asignación: Modalidad, Planta y Responsable (PC)' },
@@ -37,7 +37,7 @@ const mediaConfig = {
     ]
   },
   s5: {
-    mode: 'pc',
+    mode: 'cel',
     pc: [
       { src: 'assets/4_planes_actividad_pc.png', cap: 'Reunión / Rutina con Subtareas y Múltiples Planes (PC)' },
       { src: 'assets/4_plan_modal_pc.png', cap: 'Creación de Nuevo Plan de Acción (PC)' },
@@ -48,32 +48,10 @@ const mediaConfig = {
       { src: 'assets/4_plan_modal_cel.jpg', cap: 'Creación de Nuevo Plan (Celular)', phone: true },
       { src: 'assets/4_planes_lista_cel.jpg', cap: 'Seguimiento y Validación de Planes (Celular)', phone: true }
     ]
-  },
-  s6: {
-    mode: 'pc',
-    pc: [
-      { src: 'assets/flujo_completo_track60.png', cap: 'Diagrama de Flujo Completo TRACK60 (Clic para ampliar)' }
-    ],
-    cel: []
   }
 };
 
-const indices = { s1: 0, s3: 0, s4: 0, s5: 0, s6: 0 };
-
-if (window.innerWidth <= 768) {
-  Object.keys(mediaConfig).forEach((k) => {
-    if (mediaConfig[k].cel && mediaConfig[k].cel.length > 0) {
-      mediaConfig[k].mode = 'cel';
-    }
-  });
-  document.querySelectorAll('.device-switch').forEach((sw) => {
-    const btns = sw.querySelectorAll('.dev-btn');
-    if (btns.length === 2) {
-      btns[0].classList.remove('active');
-      btns[1].classList.add('active');
-    }
-  });
-}
+const indices = { s1: 0, s3: 0, s4: 0, s5: 0 };
 
 function renderShowcase(key) {
   const container = document.getElementById(`showcase-${key}`);
